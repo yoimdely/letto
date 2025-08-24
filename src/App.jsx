@@ -4,7 +4,7 @@ import {
   Waves, Building2, Bath, ParkingSquare, Ruler,
   FileText, CircuitBoard, ShieldCheck, Hammer,
   School, HeartHandshake, Store, Bike, Baby, Trees,
-  Dumbbell, FileSignature, Handshake, KeyRound, Banknote, ArrowUp
+  Dumbbell, FileSignature, Handshake, KeyRound, Banknote, ArrowUp, Landmark, Sun
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -12,14 +12,14 @@ import { motion } from "framer-motion";
 function injectSEO() {
   if (typeof document === "undefined") return;
 
-  document.title = "ЖК «Море» — Евпатория, квартал у Мойнакского озера";
+  document.title = "Апарт-комплекс LETTO — Утёс (Алушта), 135 м до моря";
 
   const meta = [
-    { name: "description", content: "ЖК «Море» в Евпатории: 12 домов комфорт-класса у озера Мойнаки, школа и детсад, торговая галерея, спорт- и детские зоны, паркинги. Эскроу, 214-ФЗ." },
-    { property: "og:title", content: "ЖК «Море» — Евпатория, квартал у Мойнакского озера" },
-    { property: "og:description", content: "Студии, 1–3-комн., благоустроенные дворы, инфраструктура рядом с морем. Планировки, сроки, очереди, условия покупки." },
+    { name: "description", content: "LETTO в посёлке Утёс, Алушта: апартаменты у моря — три башни, открытые бассейны, SPA, ресторан, террасы на крыше, паркинги. Срок готовности: IV кв. 2027. 214-ФЗ, эскроу." },
+    { property: "og:title", content: "LETTO — апарт-комплекс у моря в Алуште (Утёс)" },
+    { property: "og:description", content: "135 м до моря, 413 апартаментов, панорамные виды, собственная инфраструктура: бассейны, SPA, ресторан, бизнес-зал, детские и спорт-зоны." },
     { property: "og:type", content: "website" },
-    { property: "og:image", content: "/og-image.jpg" },
+    { property: "og:image", content: "/og-image-letto.jpg" },
     { property: "og:url", content: typeof location !== "undefined" ? location.href : "https://example.com/" }
   ];
 
@@ -49,7 +49,7 @@ function injectSEO() {
     pl = document.createElement("link");
     pl.rel = "preload";
     pl.as = "image";
-    pl.href = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600&auto=format&fit=crop";
+    pl.href = "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1600&auto=format&fit=crop"; // морской пейзаж (замените на визуализацию)
     document.head.appendChild(pl);
   }
 }
@@ -63,7 +63,7 @@ function injectFonts() {
   ];
   links.forEach(cfg => {
     const l = document.createElement("link");
-    Object.entries(cfg).forEach(([k, v]) => v !== undefined && l.setAttribute(k, v));
+    Object.entries(cfg).forEach(([k, v]) => v !== undefined && l.setAttribute(k, v as string));
     document.head.appendChild(l);
   });
 }
@@ -72,13 +72,13 @@ function injectFonts() {
 function Stat({ value, label, sub, icon }) {
   return (
     <div className="p-5 rounded-2xl border h-full relative overflow-hidden"
-      style={{ borderColor: "#EAD6C4", backgroundColor: "#FFFFFF", color: "#2B2118" }}>
+      style={{ borderColor: "#E0E7FF", backgroundColor: "#FFFFFF", color: "#0F172A" }}>
       <div className="absolute -top-8 -right-8 opacity-10 pointer-events-none">
-        <div className="w-28 h-28 rounded-full" style={{ background: "radial-gradient(closest-side, #C65D3A 30%, transparent 70%)" }} />
+        <div className="w-28 h-28 rounded-full" style={{ background: "radial-gradient(closest-side, #2563EB 30%, transparent 70%)" }} />
       </div>
       <div className="text-sm mb-2 flex items-center gap-2">{icon}{label}</div>
       <div className="text-xl font-semibold">{value}</div>
-      {sub && <div className="text-xs mt-1" style={{ color: "#4B3B30" }}>{sub}</div>}
+      {sub && <div className="text-xs mt-1" style={{ color: "#334155" }}>{sub}</div>}
     </div>
   );
 }
@@ -87,7 +87,7 @@ function IconWrap({ children }) {
   return (
     <div
       className="w-10 h-10 rounded-xl grid place-items-center border shadow-sm"
-      style={{ borderColor: "#EAD6C4", backgroundColor: "#FFF8F2", color: "#2B2118" }}
+      style={{ borderColor: "#E0E7FF", backgroundColor: "#F8FAFF", color: "#0F172A" }}
     >
       {children}
     </div>
@@ -145,11 +145,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen relative"
-      style={{ backgroundColor: "#FFF8F2", color: "#1F1B16", fontFamily: "Montserrat, sans-serif" }}>
+      style={{ backgroundColor: "#F8FAFF", color: "#0F172A", fontFamily: "Montserrat, sans-serif" }}>
 
-      {/* ДЕКОР: градиент + волны */}
+      {/* ДЕКОР: мягкая волна */}
       <div className="pointer-events-none select-none absolute inset-0 -z-10">
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, #FFF3EA 0%, #FFF8F2 45%, #FFF8F2 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, #EEF2FF 0%, #F8FAFF 45%, #F8FAFF 100%)" }} />
         <motion.svg
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -157,42 +157,43 @@ export default function App() {
           className="absolute top-0 left-1/2 -translate-x-1/2"
           width="1200" height="240" viewBox="0 0 1200 240" fill="none">
           <path d="M0,120 C200,180 300,40 500,80 C700,120 800,200 1200,120 L1200,0 L0,0 Z"
-            fill="#F6E6D9" opacity="0.8" />
+            fill="#DBEAFE" opacity="0.8" />
           <path d="M0,160 C200,220 300,80 520,120 C740,160 820,220 1200,160 L1200,0 L0,0 Z"
-            fill="#FFEADF" opacity="0.8" />
+            fill="#E0E7FF" opacity="0.8" />
         </motion.svg>
       </div>
 
       {/* NAVIGATION */}
       <header className="sticky top-0 z-30 border-b backdrop-blur"
-        style={{ backgroundColor: "rgba(255,248,242,0.9)", borderColor: "#EAD6C4" }}>
+        style={{ backgroundColor: "rgba(248,250,255,0.9)", borderColor: "#E0E7FF" }}>
         <div className="max-w-6xl mx-auto px-5 py-3 flex items-center gap-4">
           {/* Лого и название */}
           <a href="#" className="flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded-2xl grid place-items-center font-semibold shadow"
-              style={{ backgroundColor: "#2B2118", color: "#F6E6D9" }}>М</div>
+              style={{ backgroundColor: "#0F172A", color: "#DBEAFE" }}>L</div>
             <div className="leading-tight">
               <div className="font-extrabold flex items-center gap-2"
                 style={{ fontFamily: "Prata, serif", fontSize: 18 }}>
-                <Home size={18} /> ЖК «Море»
+                <Home size={18} /> LETTO · Утёс
               </div>
-              <div className="text-[11px]" style={{ color: "#7A6A5F" }}>
-                <MapPin size={12} className="inline mr-1" /> Евпатория · у озера Мойнаки
+              <div className="text-[11px]" style={{ color: "#475569" }}>
+                <MapPin size={12} className="inline mr-1" /> Алушта, ул. Кёппена, 4А
               </div>
             </div>
           </a>
 
-          {/* Меню для ПК */}
+          {/* Меню для ПК (изменён порядок + новые якоря) */}
           <nav className="hidden lg:flex items-center gap-6 text-[13px] mx-auto" aria-label="Главное меню">
             {[
-              ["О проекте", "#about"],
-              ["Локация", "#location"],
+              ["Преимущества", "#benefits"],
               ["Планировки", "#plans"],
-              ["Галерея", "#gallery"],
-              ["Контакты", "#buy"]
+              ["Локация", "#location"],
+              ["Инфраструктура", "#infra"],
+              ["Статус", "#status"],
+              ["Контакты", "#cta"]
             ].map(([t, href]) => (
-              <a key={href} href={href} className="hover:text-orange-600 transition-colors"
-                style={{ color: "#4B3B30" }}>{t}</a>
+              <a key={href} href={href} className="hover:text-blue-600 transition-colors"
+                style={{ color: "#334155" }}>{t}</a>
             ))}
           </nav>
 
@@ -201,9 +202,9 @@ export default function App() {
             <a href="https://wa.me/79124530205"
               target="_blank" rel="noopener noreferrer"
               className="px-4 py-2 rounded-2xl border hover:shadow-md"
-              style={{ borderColor: "#D4A373", color: "#2B2118" }}>Написать в WhatsApp</a>
+              style={{ borderColor: "#93C5FD", color: "#0F172A" }}>WhatsApp</a>
             <a href="#cta" className="px-4 py-2 rounded-2xl hover:shadow-md"
-              style={{ backgroundColor: "#C65D3A", color: "#FFF8F2" }}>Подбор квартиры</a>
+              style={{ backgroundColor: "#2563EB", color: "#F8FAFF" }}>Подбор апартаментов</a>
           </div>
 
           {/* Бургер для мобилки */}
@@ -216,20 +217,21 @@ export default function App() {
         {menuOpen && (
           <div className="lg:hidden bg-white shadow-md">
             {[
-              ["О проекте", "#about"],
-              ["Локация", "#location"],
+              ["Преимущества", "#benefits"],
               ["Планировки", "#plans"],
-              ["Галерея", "#gallery"],
-              ["Контакты", "#buy"]
+              ["Локация", "#location"],
+              ["Инфраструктура", "#infra"],
+              ["Статус", "#status"],
+              ["Контакты", "#cta"]
             ].map(([t, href]) => (
               <a key={href} href={href} onClick={() => setMenuOpen(false)}
-                className="block px-4 py-2 text-gray-700 hover:bg-orange-50">{t}</a>
+                className="block px-4 py-2 text-gray-700 hover:bg-blue-50">{t}</a>
             ))}
           </div>
         )}
       </header>
 
-      {/* HERO */}
+      {/* HERO (добавили вид на море + фактоиды) */}
       <section className="relative overflow-hidden">
         <div className="relative max-w-6xl mx-auto px-4 pt-10 pb-16 md:pb-24 grid md:grid-cols-2 gap-10 items-center">
           <motion.div
@@ -240,29 +242,29 @@ export default function App() {
               className="font-extrabold tracking-tight"
               style={{
                 fontFamily: "Prata, serif",
-                color: "#2B2118",
+                color: "#0F172A",
                 fontSize: "clamp(28px, 5vw, 56px)",
                 lineHeight: 1.1,
-                maxWidth: "18ch" // не даём разбухать в 4 строки
+                maxWidth: "18ch"
               }}
             >
-              Квартал у моря и озера — «ЖК Море», Евпатория
+              LETTO — морские апартаменты в Утёсе, Алушта
             </h1>
-            <p className="mt-5 text-base md:text-lg" style={{ color: "#4B3B30", maxWidth: 640 }}>
-              Масштабный комфорт-класс рядом с озером Мойнаки: 12 домов, благоустроенные дворы, детские и
-              спортивные площадки, торговая галерея, школа и детсад. До моря ~1,2 км. Первый этап — ориентир 2026 г.
+            <p className="mt-5 text-base md:text-lg" style={{ color: "#334155", maxWidth: 640 }}>
+              Три башни с панорамными видами и собственной инфраструктурой: открытые бассейны, SPA-центр,
+              ресторан, бизнес-зал, детские и спортивные зоны. До моря ~135 м. Готовность — IV кв. 2027.
             </p>
 
             <ul className="mt-6 grid grid-cols-2 gap-3 text-sm">
               {[
-                ["~1,2 км до моря", <Waves size={18} key="w" />],
-                ["12 домов / до 14 этажей", <Building2 size={18} key="b" />],
-                ["Предчистовая / с ремонтом", <Bath size={18} key="ba" />],
-                ["Паркинг: гостевой + уровневый", <ParkingSquare size={18} key="p" />],
+                ["~135 м до моря", <Waves size={18} key="w" />],
+                ["3 башни · до 16 этажей", <Building2 size={18} key="b" />],
+                ["Апартаменты 30–212 м²", <Ruler size={18} key="r" />],
+                ["Паркинг: наземный + уровневый", <ParkingSquare size={18} key="p" />],
               ].map(([t, icon], i) => (
                 <li key={i}
                   className="p-3 rounded-xl shadow flex items-center gap-2 border bg-white"
-                  style={{ borderColor: "#EAD6C4", color: "#2B2118" }}>
+                  style={{ borderColor: "#E0E7FF", color: "#0F172A" }}>
                   {icon} {t}
                 </li>
               ))}
@@ -270,27 +272,26 @@ export default function App() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#cta" className="px-5 py-3 rounded-2xl hover:shadow-md"
-                style={{ backgroundColor: "#C65D3A", color: "#FFF8F2" }}>Получить подборку</a>
+                style={{ backgroundColor: "#2563EB", color: "#F8FAFF" }}>Получить подборку</a>
               <a href="https://wa.me/79124530205" target="_blank" rel="noopener noreferrer"
                 className="px-5 py-3 rounded-2xl border hover:shadow-md"
-                style={{ borderColor: "#D4A373", color: "#2B2118" }}>Связаться в WhatsApp</a>
+                style={{ borderColor: "#93C5FD", color: "#0F172A" }}>Связаться в WhatsApp</a>
             </div>
           </motion.div>
 
           {/* КАРТИНКА */}
           <motion.div
             className="rounded-3xl overflow-hidden shadow-lg border relative"
-            style={{ height: 520, borderColor: "#EAD6C4" }}
+            style={{ height: 520, borderColor: "#E0E7FF" }}
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
           >
-            {/* тонкая волна поверх фото, чтобы не наезжала на заголовок */}
             <div className="absolute -top-1 left-0 right-0 h-10 pointer-events-none"
-              style={{ background: "linear-gradient(180deg, rgba(246,230,217,0.7), transparent)" }} />
+              style={{ background: "linear-gradient(180deg, rgba(219,234,254,0.7), transparent)" }} />
             <img
-              src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600&auto=format&fit=crop"
-              alt="Визуализация ЖК у моря"
+              src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1600&auto=format&fit=crop"
+              alt="Панорамный вид на море"
               className="w-full h-full object-cover"
               loading="eager"
               fetchpriority="high"
@@ -301,86 +302,87 @@ export default function App() {
         </div>
       </section>
 
-      {/* KPI */}
-      <section className="py-10">
+      {/* КЛЮЧЕВЫЕ ЧИСЛА (замена KPI) */}
+      <section id="benefits" className="py-10">
         <div className="max-w-6xl mx-auto px-4 grid sm:grid-cols-2 md:grid-cols-4 gap-5 items-stretch">
           <div className="h-full">
-            <Stat value="~1,2 км" label="До моря" icon={<Waves size={18} />} />
+            <Stat value="~135 м" label="До моря" icon={<Waves size={18} />} />
           </div>
           <div className="h-full">
-            <Stat value="до 14" label="Этажей" sub="12 жилых домов" icon={<Building2 size={18} />} />
+            <Stat value="до 16" label="Этажей" sub="3 башни: Июнь · Июль · Август" icon={<Building2 size={18} />} />
           </div>
           <div className="h-full">
-            <Stat value="Студии–3к" label="Форматы" icon={<Ruler size={18} />} />
+            <Stat value="30–212 м²" label="Метражи" icon={<Ruler size={18} />} />
           </div>
           <div className="h-full">
-            <Stat value="Паркинги" label="Гостевой + уровневый" sub="На территории" icon={<ParkingSquare size={18} />} />
+            <Stat value="SPA, бассейны" label="Инфраструктура" sub="Ресторан, бизнес-зал, террасы" icon={<Store size={18} />} />
           </div>
         </div>
       </section>
 
-      {/* ABOUT */}
+      {/* БЛОК О ПРОЕКТЕ (переписано) */}
       <section id="about" className="py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-10">
           <div className="md:col-span-2">
-            <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Prata, serif' }}>О проекте</h2>
-            <p className="mt-4" style={{ color: '#4B3B30' }}>
-              «ЖК Море» — современный квартал в Евпатории у озера Мойнаки. Дворы без машин, детские и спортивные площадки,
-              озеленение, торговая галерея, планируемые школа и детский сад. Форматы квартир от студий до семейных 3-комн.
+            <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Prata, serif' }}>О комплексе</h2>
+            <p className="mt-4" style={{ color: '#334155' }}>
+              LETTO — курортный апарт-комплекс на берегу Чёрного моря в посёлке Утёс под Алуштой. Проект состоит из трёх башен
+              с панорамными видами и продуманной инфраструктурой для отдыха и инвестиций: от открытых бассейнов и SPA до
+              террас на крыше и ресторанной зоны. Продажи ведутся по 214‑ФЗ с расчётами через эскроу‑счета.
             </p>
             <div className="mt-6 grid sm:grid-cols-2 gap-4">
               {[
-                { h: 'Сроки', t: 'Постепенный ввод по очередям; ориентир первого этапа — 2026 год.', icon: <FileText size={18} /> },
-                { h: 'Технологии', t: 'Современные инженерные решения, панорамные окна, энергоэффективность.', icon: <CircuitBoard size={18} /> },
-                { h: 'Юридически', t: '214-ФЗ, эскроу-счета. Покупка по ДДУ.', icon: <ShieldCheck size={18} /> },
-                { h: 'Масштаб', t: 'На территории: торговая галерея, спорт- и детские зоны, паркинги.', icon: <Hammer size={18} /> },
+                { h: 'Сроки', t: 'Готовность заявлена на IV квартал 2027 года (поэтапный ввод).', icon: <FileText size={18} /> },
+                { h: 'Конструктив', t: 'Монолит‑кирпич, современная инженерия и панорамное остекление.', icon: <CircuitBoard size={18} /> },
+                { h: 'Правовой статус', t: 'ДДУ по 214‑ФЗ, расчёты через эскроу‑счета.', icon: <ShieldCheck size={18} /> },
+                { h: 'Инфраструктура', t: 'Открытые бассейны (взрослый и детский), SPA, ресторан, бизнес‑зона, детские и спорт‑пространства.', icon: <Hammer size={18} /> },
               ].map((c, i) => (
                 <div key={i} className="p-5 rounded-2xl border flex items-start gap-3"
-                  style={{ borderColor: '#EAD6C4', backgroundColor: '#FFFFFF' }}>
+                  style={{ borderColor: '#E0E7FF', backgroundColor: '#FFFFFF' }}>
                   <IconWrap>{c.icon}</IconWrap>
                   <div>
-                    <div className="font-semibold" style={{ color: '#2B2118' }}>{c.h}</div>
-                    <div className="text-sm mt-1" style={{ color: '#4B3B30' }}>{c.t}</div>
+                    <div className="font-semibold" style={{ color: '#0F172A' }}>{c.h}</div>
+                    <div className="text-sm mt-1" style={{ color: '#334155' }}>{c.t}</div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
           <aside className="p-6 rounded-2xl border"
-            style={{ backgroundColor: '#F6E6D9', borderColor: '#EAD6C4' }}>
-            <div className="font-semibold flex items-center gap-2" style={{ color: '#2B2118' }}>
-              <Building2 size={18} /> Ключевые факты
+            style={{ backgroundColor: '#DBEAFE', borderColor: '#E0E7FF' }}>
+            <div className="font-semibold flex items-center gap-2" style={{ color: '#0F172A' }}>
+              <Landmark size={18} /> Факты о LETTO
             </div>
-            <ul className="mt-3 space-y-2 text-sm" style={{ color: '#4B3B30' }}>
-              <li><Waves size={14} className="inline mr-2" /> Близость к морю и озеру</li>
-              <li><MapPin size={14} className="inline mr-2" /> Евпатория, у Мойнакского озера</li>
-              <li><ParkingSquare size={14} className="inline mr-2" /> Паркинги на территории</li>
-              <li><Bath size={14} className="inline mr-2" /> Отделка: предчистовая / с ремонтом</li>
+            <ul className="mt-3 space-y-2 text-sm" style={{ color: '#334155' }}>
+              <li><Waves size={14} className="inline mr-2" /> 135 м до моря (по данным девелопера)</li>
+              <li><MapPin size={14} className="inline mr-2" /> Утёс, ул. Кёппена, 4А</li>
+              <li><Building2 size={14} className="inline mr-2" /> 3 башни до 16 этажей</li>
+              <li><ParkingSquare size={14} className="inline mr-2" /> Паркинг наземный и многоуровневый</li>
             </ul>
             <a href="#cta" className="mt-5 inline-block w-full text-center px-4 py-2 rounded-xl hover:shadow-md"
-              style={{ backgroundColor: '#C65D3A', color: '#FFF8F2' }}>Запросить подборку</a>
+              style={{ backgroundColor: '#2563EB', color: '#F8FAFF' }}>Запросить подборку</a>
           </aside>
         </div>
       </section>
 
-      {/* GALLERY (расширенная) */}
-      <section id="gallery" className="py-14 md:py-20" style={{ backgroundColor: '#FFF3EA' }}>
+      {/* ГАЛЕРЕЯ (фото‑заглушки, заменить на рендеры LETTO) */}
+      <section id="gallery" className="py-14 md:py-20" style={{ backgroundColor: '#EEF2FF' }}>
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"
             style={{ fontFamily: 'Prata, serif' }}><Building2 size={22} /> Галерея</h2>
-          <p className="mt-2 text-sm" style={{ color: "#7A6A5F" }}>Пока используются иллюстративные фото моря/архитектуры. Когда будут реальные — подменим пути.</p>
+          <p className="mt-2 text-sm" style={{ color: "#64748B" }}>Иллюстративные изображения — подмените на визуализации проекта и фото прогресса строительства.</p>
           <div className="mt-6 grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4">
             {[
-              "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600&auto=format&fit=crop",
-              "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=1600&auto=format&fit=crop",
-              "https://images.unsplash.com/photo-1529429612776-e5dd24d49b42?q=80&w=1600&auto=format&fit=crop",
-              "https://images.unsplash.com/photo-1487956382158-bb926046304a?q=80&w=1600&auto=format&fit=crop",
-              "https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1600&auto=format&fit=crop",
-              "https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1600&auto=format&fit=crop"
+              "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1516900406350-5c2fe5eb2f2b?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1493247035880-efdf53f02bd8?q=80&w=1600&auto=format&fit=crop"
             ].map((src, i) => (
               <div key={i} className="aspect-[4/3] rounded-2xl overflow-hidden shadow border group"
-                style={{ borderColor: '#EAD6C4' }}>
-                <img src={src} alt="Галерея ЖК Море"
+                style={{ borderColor: '#E0E7FF' }}>
+                <img src={src} alt="LETTO галерея"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform"
                   loading="lazy" width={1600} height={1200} />
               </div>
@@ -389,47 +391,46 @@ export default function App() {
         </div>
       </section>
 
-      {/* LOCATION */}
+      {/* ЛОКАЦИЯ */}
       <section id="location" className="py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-start">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"
-              style={{ fontFamily: 'Prata, serif' }}><MapPin size={22} /> Локация и окружение</h2>
-            <p className="mt-4" style={{ color: '#4B3B30' }}>
-              Евпатория, рядом с озером Мойнаки. До пляжей — пешая доступность; вокруг — прогулочные зоны,
-              санаторно-курортная инфраструктура, общественный транспорт.
+              style={{ fontFamily: 'Prata, serif' }}><MapPin size={22} /> Локация: Утёс, Алушта</h2>
+            <p className="mt-4" style={{ color: '#334155' }}>
+              Комплекс расположен рядом с набережной и пляжами посёлка Утёс, неподалёку от дворца княгини Гагариной. 
+              Тихий курортный район в окружении гор и моря — комфорт для жизни и высокий потенциал для аренды.
             </p>
             <ul className="mt-6 grid grid-cols-2 gap-3 text-sm">
-              {[{ t: "Школа и детсад (план)", icon: <School size={16} /> }, { t: "Медицинская инфраструктура", icon: <HeartHandshake size={16} /> }, { t: "Магазины и услуги", icon: <Store size={16} /> }, { t: "Маршруты и велодорожки", icon: <Bike size={16} /> }].map((i, idx) => (
+              {[{ t: "Прогулочные зоны и набережная", icon: <Bike size={16} /> }, { t: "Курортная инфраструктура поблизости", icon: <Store size={16} /> }, { t: "Медицинские и бытовые сервисы в радиусе поездки", icon: <HeartHandshake size={16} /> }, { t: "Видовые маршруты и велодорожки", icon: <Sun size={16} /> }].map((i, idx) => (
                 <li key={idx} className="p-3 rounded-xl border flex items-center gap-2"
-                  style={{ borderColor: '#EAD6C4', backgroundColor: '#FFFFFF', color: '#2B2118' }}>
+                  style={{ borderColor: '#E0E7FF', backgroundColor: '#FFFFFF', color: '#0F172A' }}>
                   {i.icon} {i.t}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl overflow-hidden shadow border" style={{ borderColor: '#EAD6C4' }}>
-            <iframe title="map" src="https://yandex.ru/map-widget/v1/?ll=33.361%2C45.190&z=12"
-              className="w-full h-[360px]" loading="lazy" />
+          <div className="rounded-2xl overflow-hidden shadow border" style={{ borderColor: '#E0E7FF' }}>
+            <iframe title="map" src="https://yandex.ru/map-widget/v1/?ll=34.3728%2C44.6103&z=15" className="w-full h-[360px]" loading="lazy" />
           </div>
         </div>
       </section>
 
-      {/* INFRA */}
+      {/* ИНФРАСТРУКТУРА КОМПЛЕКСА */}
       <section id="infra" className="py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"
-            style={{ fontFamily: 'Prata, serif' }}><Store size={22} /> Инфраструктура квартала</h2>
+            style={{ fontFamily: 'Prata, serif' }}><Store size={22} /> Внутренняя инфраструктура</h2>
           <div className="grid md:grid-cols-3 gap-6 mt-6">
             {[
-              { t: "Для семей", points: [[Baby, "Детсад (план), школа (план)"], [School, "Игровые и образовательные пространства"], [Trees, "Дворы без машин"]] },
-              { t: "Для активных", points: [[Dumbbell, "Спортплощадки и воркаут"], [Bike, "Пешие маршруты и вело"], [Waves, "Близость пляжей"]] },
-              { t: "Сервис и комфорт", points: [[Store, "Торговая галерея"], [HeartHandshake, "Аптеки и сервисы поблизости"], [ParkingSquare, "Гостевой и уровневый паркинг"]] }
+              { t: "Отдых и здоровье", points: [[Waves, "Два открытых бассейна: взрослый и детский"], [Dumbbell, "SPA‑центр с бассейном"], [Sun, "Террасы на 14 этаже общего пользования"]] },
+              { t: "Для семей", points: [[Baby, "Детская игровая комната и площадка"], [School, "Места для спокойного досуга"], [Trees, "Озеленённые дворы без машин"]] },
+              { t: "Сервис", points: [[Store, "Ресторан и зоны отдыха"], [Handshake, "Ресепшен и холлы в каждой башне"], [ParkingSquare, "Паркинг наземный и многоуровневый"]] }
             ].map((b, i) => (
               <div key={i} className="p-6 rounded-2xl border"
-                style={{ backgroundColor: '#FFFFFF', borderColor: '#EAD6C4' }}>
-                <div className="font-semibold" style={{ color: '#2B2118' }}>{b.t}</div>
-                <ul className="mt-3 space-y-2 text-sm" style={{ color: '#4B3B30' }}>
+                style={{ backgroundColor: '#FFFFFF', borderColor: '#E0E7FF' }}>
+                <div className="font-semibold" style={{ color: '#0F172A' }}>{b.t}</div>
+                <ul className="mt-3 space-y-2 text-sm" style={{ color: '#334155' }}>
                   {b.points.map(([Ic, txt], j) => (
                     <li key={j} className="flex gap-3 items-start"><Ic size={16} /> {txt}</li>
                   ))}
@@ -440,61 +441,62 @@ export default function App() {
         </div>
       </section>
 
-      {/* TECH */}
-      <section id="tech" className="py-14 md:py-20" style={{ backgroundColor: '#FFF3EA' }}>
+      {/* ТЕХНИКА И ПРЕИМУЩЕСТВА */}
+      <section id="tech" className="py-14 md:py-20" style={{ backgroundColor: '#EEF2FF' }}>
         <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-start">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"
-              style={{ fontFamily: 'Prata, serif' }}><CircuitBoard size={22} /> Технологии и инженерия</h2>
-            <ul className="mt-4 space-y-2" style={{ color: '#4B3B30' }}>
+              style={{ fontFamily: 'Prata, serif' }}><CircuitBoard size={22} /> Конструктив и инженерия</h2>
+            <ul className="mt-4 space-y-2" style={{ color: '#334155' }}>
               {[
-                { t: 'Современный конструктив, энергоэффективные решения', icon: <Building2 size={16} /> },
-                { t: 'Панорамное остекление, улучшенная тепло-/шумоизоляция', icon: <Home size={16} /> },
-                { t: 'Индивидуальные/покорпусные инженерные системы', icon: <FireIcon /> },
-                { t: 'Лифтовое оборудование, системы контроля доступа', icon: <CircuitBoard size={16} /> },
-                { t: 'Отделка: предчистовая / варианты с ремонтом', icon: <Bath size={16} /> },
+                { t: 'Монолит‑кирпич, энергоэффективные решения', icon: <Building2 size={16} /> },
+                { t: 'Панорамное остекление, повышенная шумо‑ и теплоизоляция', icon: <Home size={16} /> },
+                { t: 'Системы безопасности и контроля доступа', icon: <FireIcon /> },
+                { t: 'Бесшумные лифты, инженерные узлы по корпусам', icon: <CircuitBoard size={16} /> },
+                { t: 'Варианты отделки: без отделки / предчистовая / чистовая', icon: <Bath size={16} /> },
               ].map((i, idx) => (
                 <li key={idx} className="flex gap-3 items-start"><span className="mt-0.5">{i.icon}</span> {i.t}</li>
               ))}
             </ul>
           </div>
           <div className="p-6 rounded-2xl border shadow"
-            style={{ backgroundColor: '#FFFFFF', borderColor: '#EAD6C4' }}>
-            <div className="font-semibold flex items-center gap-2" style={{ color: '#2B2118' }}>
-              <ShieldCheck size={18} /> Преимущества для владельца
+            style={{ backgroundColor: '#FFFFFF', borderColor: '#E0E7FF' }}>
+            <div className="font-semibold flex items-center gap-2" style={{ color: '#0F172A' }}>
+              <ShieldCheck size={18} /> Что получает владелец
             </div>
-            <div className="grid sm:grid-cols-2 gap-4 mt-3 text-sm" style={{ color: '#4B3B30' }}>
-              {["Комфорт и энергоэффективность", "Ликвидность для аренды", "Удобные планировки", "Паркинги и сервис рядом"].map((t, i) => (
+            <div className="grid sm:grid-cols-2 gap-4 mt-3 text-sm" style={{ color: '#334155' }}>
+              {["Локация у моря", "Инфраструктура уровня курорта", "Видовые планировки", "Потенциал аренды"].map((t, i) => (
                 <div key={i} className="p-4 rounded-xl border"
-                  style={{ backgroundColor: '#FFF8F2', borderColor: '#EAD6C4' }}>{t}</div>
+                  style={{ backgroundColor: '#F8FAFF', borderColor: '#E0E7FF' }}>{t}</div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* PLANS */}
+      {/* ПЛАНИРОВКИ */}
       <section id="plans" className="py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"
-            style={{ fontFamily: 'Prata, serif' }}><Ruler size={22} /> Планировки и метражи</h2>
-          <p className="mt-3" style={{ color: '#4B3B30' }}>
-            Студии, 1-комнатные, 2-комнатные и семейные 3-комнатные форматы. Актуальные варианты и PDF-подборка — по запросу.
+            style={{ fontFamily: 'Prata, serif' }}><Ruler size={22} /> Планировочные решения</h2>
+          <p className="mt-3" style={{ color: '#334155' }}>
+            Студии и апартаменты с террасами, а также видовые пентхаусы на верхних этажах. Диапазон площадей — примерно от 30 до 212 м².
+            Актуальный прайс и PDF‑подборка планировок — по запросу.
           </p>
           <div className="mt-6 grid md:grid-cols-3 gap-4">
             {[
-              { t: "Студии", d: "Компактные метражи, эргономичные планировки", icon: <Home size={18} /> },
-              { t: "1-комнатные", d: "Кухни-гостиные, лоджии, видовые этажи", icon: <Home size={18} /> },
-              { t: "2–3-комнатные", d: "Семейные форматы, просторные гостиные", icon: <Home size={18} /> },
+              { t: "Студии", d: "Компактные метражи, эргономика и виды", icon: <Home size={18} /> },
+              { t: "Апартаменты", d: "Опции с угловыми террасами и просторными гостиными", icon: <Home size={18} /> },
+              { t: "Пентхаусы", d: "Двухуровневые решения, расширенные террасы", icon: <Home size={18} /> },
             ].map((c, i) => (
               <div key={i} className="p-5 rounded-2xl border flex items-start gap-3"
-                style={{ backgroundColor: '#FFFFFF', borderColor: '#EAD6C4' }}>
+                style={{ backgroundColor: '#FFFFFF', borderColor: '#E0E7FF' }}>
                 <IconWrap>{c.icon}</IconWrap>
                 <div>
-                  <div className="font-semibold" style={{ color: '#2B2118' }}>{c.t}</div>
-                  <div className="text-sm mt-1" style={{ color: '#4B3B30' }}>{c.d}</div>
+                  <div className="font-semibold" style={{ color: '#0F172A' }}>{c.t}</div>
+                  <div className="text-sm mt-1" style={{ color: '#334155' }}>{c.d}</div>
                   <a href="#cta" className="mt-3 inline-block text-sm hover:underline"
-                    style={{ color: '#C65D3A' }}>Запросить PDF-подборку планировок</a>
+                    style={{ color: '#2563EB' }}>Запросить PDF‑подборку планировок</a>
                 </div>
               </div>
             ))}
@@ -502,49 +504,49 @@ export default function App() {
         </div>
       </section>
 
-      {/* PROCESS */}
-      <section id="process" className="py-14 md:py-20" style={{ backgroundColor: '#FFF3EA' }}>
+      {/* ХОД СТРОИТЕЛЬСТВА / СТАТУС */}
+      <section id="status" className="py-14 md:py-20" style={{ backgroundColor: '#EEF2FF' }}>
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"
-            style={{ fontFamily: 'Prata, serif' }}><FileSignature size={22} /> Как проходит покупка</h2>
+            style={{ fontFamily: 'Prata, serif' }}><FileText size={22} /> Статус проекта</h2>
         </div>
         <div className="max-w-6xl mx-auto px-4 mt-6 grid md:grid-cols-4 gap-4">
           {[
-            { t: "Заявка", d: "Присылаем подборку планировок и цен", icon: <Handshake size={18} /> },
-            { t: "Выбор", d: "Онлайн/офлайн презентация, консультация, бронирование", icon: <KeyRound size={18} /> },
-            { t: "Ипотека/оплата", d: "ДДУ на эскроу-счёт, помощь с банками", icon: <Banknote size={18} /> },
-            { t: "Сделка", d: "Подписание, регистрация, ключи", icon: <FileSignature size={18} /> },
+            { t: "Срок готовности", d: "IV квартал 2027 года", icon: <CalendarIcon /> },
+            { t: "Формат сделки", d: "ДДУ по 214‑ФЗ, расчёты на эскроу", icon: <ShieldCheck size={18} /> },
+            { t: "Класс", d: "Бизнес/премиум", icon: <StarIcon /> },
+            { t: "Парковка", d: "Наземная и многоуровневая", icon: <ParkingSquare size={18} /> },
           ].map((s, i) => (
             <div key={i} className="p-5 rounded-2xl border flex items-start gap-3"
-              style={{ backgroundColor: '#FFFFFF', borderColor: '#EAD6C4' }}>
+              style={{ backgroundColor: '#FFFFFF', borderColor: '#E0E7FF' }}>
               <IconWrap>{s.icon}</IconWrap>
               <div>
-                <div className="text-lg font-semibold" style={{ color: '#2B2118' }}>{i + 1}. {s.t}</div>
-                <div className="text-sm mt-1" style={{ color: '#4B3B30' }}>{s.d}</div>
+                <div className="text-lg font-semibold" style={{ color: '#0F172A' }}>{s.t}</div>
+                <div className="text-sm mt-1" style={{ color: '#334155' }}>{s.d}</div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Видео-тур */}
+        {/* Видео о комплексе (замена ссылки при необходимости) */}
         <div className="max-w-6xl mx-auto px-4 mt-10 grid md:grid-cols-2 gap-6">
           <div className="p-6 rounded-2xl border"
-            style={{ backgroundColor: '#FFF8F2', borderColor: '#EAD6C4' }}>
-            <div className="font-semibold flex items-center gap-2" style={{ color: '#2B2118' }}>
-              <Banknote size={18} /> Ипотека и акции
+            style={{ backgroundColor: '#F8FAFF', borderColor: '#E0E7FF' }}>
+            <div className="font-semibold flex items-center gap-2" style={{ color: '#0F172A' }}>
+              <Banknote size={18} /> Ипотека и спецпредложения
             </div>
-            <p className="text-sm mt-3" style={{ color: '#4B3B30' }}>
-              Индивидуальные условия от банков-партнёров. Подскажем действующие акции и спецпредложения — уточняйте при запросе.
+            <p className="text-sm mt-3" style={{ color: '#334155' }}>
+              Предложим актуальные ставки от банков‑партнёров и проверим акции по апартаментам и паркингам — сообщим детали в подборке.
             </p>
           </div>
           <div className="p-6 rounded-2xl border shadow"
-            style={{ backgroundColor: '#FFFFFF', borderColor: '#EAD6C4' }}>
-            <div className="font-semibold flex items-center gap-2" style={{ color: '#2B2118' }}>
+            style={{ backgroundColor: '#FFFFFF', borderColor: '#E0E7FF' }}>
+            <div className="font-semibold flex items-center gap-2" style={{ color: '#0F172A' }}>
               <Home size={18} /> Видео о локации
             </div>
             <div className="mt-3 aspect-video rounded-xl overflow-hidden border"
-              style={{ borderColor: '#EAD6C4' }}>
-              <iframe title="video" src="https://www.youtube.com/embed/hLcCQA-CH8U"
+              style={{ borderColor: '#E0E7FF' }}>
+              <iframe title="video" src="https://www.youtube.com/embed/KSQ4PWi8dAc"
                 className="w-full h-full" loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen />
@@ -553,22 +555,22 @@ export default function App() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* FAQ (переписано) */}
       <section id="faq" className="py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Prata, serif' }}>Вопросы и ответы</h2>
           <div className="mt-6 grid md:grid-cols-2 gap-4">
             {[
-              { q: "Где расположен квартал?", a: "В Евпатории у озера Мойнаки. До пляжей — пешая доступность." },
-              { q: "Какая конструкция домов?", a: "Современный комфорт-класс, энергоэффективные решения, панорамное остекление." },
-              { q: "Какие варианты отделки?", a: "Предчистовая и варианты с ремонтом — уточняйте по корпусам и этапам." },
-              { q: "Какой формат парковки?", a: "Гостевой и уровневые паркинги на территории." },
-              { q: "Сроки ввода очередей?", a: "Проект поэтапный, ориентир первого этапа — 2026 год." },
-              { q: "Как проходит покупка?", a: "Бронирование, ДДУ на эскроу-счёт, помощь с ипотекой от банков." }
+              { q: "Где находится LETTO?", a: "В посёлке Утёс (Алушта), ул. Кёппена, 4А — рядом с набережной и пляжем." },
+              { q: "Какая этажность и корпуса?", a: "Три башни высотой до 16 этажей." },
+              { q: "По какому закону продаются апартаменты?", a: "Заключение ДДУ по 214‑ФЗ с расчётами на эскроу‑счетах." },
+              { q: "Какая инфраструктура на территории?", a: "Открытые бассейны, SPA‑центр, ресторан, бизнес‑зона, детские и спорт‑пространства, террасы на крыше." },
+              { q: "Срок готовности?", a: "Заявлен IV квартал 2027 года." },
+              { q: "Есть ли паркинги?", a: "Да, предусмотрены наземные и многоуровневые парковки." }
             ].map((i, idx) => (
-              <details key={idx} className="p-5 rounded-2xl border bg-white" style={{ borderColor: '#EAD6C4' }}>
-                <summary className="font-semibold cursor-pointer" style={{ color: '#2B2118' }}>{i.q}</summary>
-                <p className="mt-2 text-sm" style={{ color: '#4B3B30' }}>{i.a}</p>
+              <details key={idx} className="p-5 rounded-2xl border bg-white" style={{ borderColor: '#E0E7FF' }}>
+                <summary className="font-semibold cursor-pointer" style={{ color: '#0F172A' }}>{i.q}</summary>
+                <p className="mt-2 text-sm" style={{ color: '#334155' }}>{i.a}</p>
               </details>
             ))}
           </div>
@@ -581,64 +583,65 @@ export default function App() {
               "@context": "https://schema.org",
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "Где расположен квартал?", "acceptedAnswer": { "@type": "Answer", "text": "В Евпатории у озера Мойнаки. До пляжей — пешая доступность." } },
-                { "@type": "Question", "name": "Какая конструкция домов?", "acceptedAnswer": { "@type": "Answer", "text": "Современный комфорт-класс, энергоэффективные решения, панорамное остекление." } },
-                { "@type": "Question", "name": "Какие варианты отделки?", "acceptedAnswer": { "@type": "Answer", "text": "Предчистовая и варианты с ремонтом — уточняйте по корпусам и этапам." } },
-                { "@type": "Question", "name": "Какой формат парковки?", "acceptedAnswer": { "@type": "Answer", "text": "Гостевой и уровневые паркинги на территории." } },
-                { "@type": "Question", "name": "Сроки ввода очередей?", "acceptedAnswer": { "@type": "Answer", "text": "Проект поэтапный, ориентир первого этапа — 2026 год." } },
-                { "@type": "Question", "name": "Как проходит покупка?", "acceptedAnswer": { "@type": "Answer", "text": "Бронирование, ДДУ на эскроу-счёт, помощь с ипотекой." } }
+                { "@type": "Question", "name": "Где находится LETTO?", "acceptedAnswer": { "@type": "Answer", "text": "В посёлке Утёс (Алушта), ул. Кёппена, 4А — рядом с набережной и пляжем." } },
+                { "@type": "Question", "name": "Какая этажность и корпуса?", "acceptedAnswer": { "@type": "Answer", "text": "Три башни высотой до 16 этажей." } },
+                { "@type": "Question", "name": "По какому закону продаются апартаменты?", "acceptedAnswer": { "@type": "Answer", "text": "ДДУ по 214‑ФЗ, расчёты на эскроу‑счетах." } },
+                { "@type": "Question", "name": "Какая инфраструктура на территории?", "acceptedAnswer": { "@type": "Answer", "text": "Бассейны, SPA, ресторан, бизнес‑зона, детские и спорт‑пространства, террасы на крыше." } },
+                { "@type": "Question", "name": "Срок готовности?", "acceptedAnswer": { "@type": "Answer", "text": "IV квартал 2027 года." } },
+                { "@type": "Question", "name": "Есть ли паркинги?", "acceptedAnswer": { "@type": "Answer", "text": "Наземная и многоуровневая парковка." } }
               ]
             })
           }}
         />
       </section>
 
-      {/* BUY CTA + FORM */}
-      <section id="buy" className="py-20">
+      {/* CTA + ФОРМА */}
+      <section id="cta" className="py-20">
         <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
           <div className="space-y-4">
             <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"
-              style={{ fontFamily: 'Prata, serif' }}><Handshake size={22} /> Оставьте заявку на подбор</h2>
-            <p style={{ color: '#4B3B30' }}>
-              Подберём планировки и условия под вашу задачу — проживание, аренда, инвестиция. Расскажем о корпусах, этажах, типах отделки и сроках.
+              style={{ fontFamily: 'Prata, serif' }}><Handshake size={22} /> Запросить подборку апартаментов</h2>
+            <p style={{ color: '#334155' }}>
+              Пришлём PDF с доступными планировками, этажами, видами и актуальными условиями по ипотеке/акциям. Расскажем про башни,
+              террасы и паркинги, поможем выбрать формат под проживание или аренду.
             </p>
             <a href="https://wa.me/79124530205" target="_blank" rel="noopener noreferrer"
               className="inline-block px-5 py-3 rounded-2xl border hover:shadow-md"
-              style={{ borderColor: '#D4A373', color: '#2B2118' }}>Связаться в WhatsApp</a>
+              style={{ borderColor: '#93C5FD', color: '#0F172A' }}>Связаться в WhatsApp</a>
           </div>
-          <div id="cta" className="p-6 rounded-2xl border shadow"
-            style={{ backgroundColor: '#FFFFFF', borderColor: '#EAD6C4' }}>
+          <div className="p-6 rounded-2xl border shadow"
+            style={{ backgroundColor: '#FFFFFF', borderColor: '#E0E7FF' }}>
             {sent ? (
               <div className="text-center">
-                <div className="text-xl font-semibold" style={{ color: '#2B2118' }}>Спасибо! Заявка отправлена.</div>
-                <p className="mt-2" style={{ color: '#4B3B30' }}>Мы свяжемся с вами в ближайшее время.</p>
+                <div className="text-xl font-semibold" style={{ color: '#0F172A' }}>Спасибо! Заявка отправлена.</div>
+                <p className="mt-2" style={{ color: '#334155' }}>Мы свяжемся с вами в ближайшее время.</p>
               </div>
             ) : (
               <>
-                <div className="text-xl font-semibold" style={{ color: '#2B2118' }}>Получить подборку квартир</div>
-                <p className="text-sm mt-1" style={{ color: '#4B3B30' }}>
-                  Оставьте контакты — пришлём актуальные планировки, цены и акции по ЖК «Море».
+                <div className="text-xl font-semibold" style={{ color: '#0F172A' }}>Получить подборку</div>
+                <p className="text-sm mt-1" style={{ color: '#334155' }}>
+                  Оставьте контакты — пришлём актуальные планировки, цены и спецпредложения по LETTO.
                 </p>
                 <form onSubmit={onSubmit} className="mt-4 space-y-3">
                   <input type="hidden" name="access_key" value="af90736e-9a82-429d-9943-30b5852e908a" />
-                  <input className="w-full px-4 py-3 rounded-xl border" style={{ borderColor: '#EAD6C4' }}
+                  <input className="w-full px-4 py-3 rounded-xl border" style={{ borderColor: '#E0E7FF' }}
                     name="name" placeholder="Ваше имя" required />
-                  <input className="w-full px-4 py-3 rounded-xl border" style={{ borderColor: '#EAD6C4' }}
+                  <input className="w-full px-4 py-3 rounded-xl border" style={{ borderColor: '#E0E7FF' }}
                     name="phone" placeholder="Телефон" required />
-                  <input className="w-full px-4 py-3 rounded-xl border" style={{ borderColor: '#EAD6C4' }}
+                  <input className="w-full px-4 py-3 rounded-xl border" style={{ borderColor: '#E0E7FF' }}
                     name="email" placeholder="Email (по желанию)" />
-                  <textarea className="w-full px-4 py-3 rounded-xl border" style={{ borderColor: '#EAD6C4' }}
+                  <textarea className="w-full px-4 py-3 rounded-xl border" style={{ borderColor: '#E0E7FF' }}
                     name="message" placeholder="Комментарий" rows={3} />
                   <button type="submit" disabled={sending}
                     className="w-full px-4 py-3 rounded-xl hover:shadow-md disabled:opacity-70"
-                    style={{ backgroundColor: '#C65D3A', color: '#FFF8F2' }}>
+                    style={{ backgroundColor: '#2563EB', color: '#F8FAFF' }}>
                     {sending ? "Отправляем..." : "Отправить"}
                   </button>
                 </form>
-                <a href="/policy.html" className="block text-xs mt-3 underline" style={{ color: '#7A6A5F' }}>
+                <a href="/policy.html" className="block text-xs mt-3 underline" style={{ color: '#64748B' }}>
                   Политика конфиденциальности
                 </a>
-                <a href="/consent.html" className="block text-xs underline" style={{ color: '#7A6A5F' }}>
+                <a href="/consent.html" className="block text-xs underline" style={{ color: '#64748B' }}>
                   Согласие на обработку ПДн
                 </a>
               </>
@@ -648,14 +651,14 @@ export default function App() {
       </section>
 
       {/* FOOTER */}
-      <footer className="py-12 border-t" style={{ borderColor: '#EAD6C4' }}>
-        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-6 text-sm" style={{ color: '#4B3B30' }}>
+      <footer className="py-12 border-t" style={{ borderColor: '#E0E7FF' }}>
+        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-6 text-sm" style={{ color: '#334155' }}>
           <div className="md:col-span-2">
-            <div className="font-semibold flex items-center gap-2" style={{ color: '#2B2118' }}>
-              <Home size={16} /> ЖК «Море»
+            <div className="font-semibold flex items-center gap-2" style={{ color: '#0F172A' }}>
+              <Home size={16} /> LETTO · Апарт-комплекс
             </div>
-            <p className="mt-2">Крым, г.о. Евпатория, район озера Мойнаки</p>
-            <p className="mt-1">Договор долевого участия (214-ФЗ), расчёты через эскроу-счета.</p>
+            <p className="mt-2">Республика Крым, Алушта, посёлок Утёс, ул. Кёппена, 4А</p>
+            <p className="mt-1">ДДУ по 214‑ФЗ, расчёты через эскроу‑счета.</p>
           </div>
           <div className="md:text-right">
             <a href="/policy.html" className="underline">Политика конфиденциальности</a>
@@ -665,21 +668,26 @@ export default function App() {
         </div>
       </footer>
 
-      {/* JSON-LD Organization */}
+      {/* JSON-LD Organization + Place */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "ЖК «Море»",
+            "@type": "Residence",
+            "name": "LETTO",
             "url": typeof location !== "undefined" ? location.href : "https://example.com/",
-            "sameAs": ["https://wa.me/79124530205"],
             "address": {
               "@type": "PostalAddress",
-              "addressLocality": "Евпатория",
+              "streetAddress": "ул. Кёппена, 4А",
+              "addressLocality": "Алушта",
               "addressRegion": "Республика Крым",
               "addressCountry": "RU"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.6103,
+              "longitude": 34.3728
             }
           })
         }}
@@ -690,12 +698,33 @@ export default function App() {
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="fixed bottom-5 right-5 rounded-full shadow-lg"
-          style={{ backgroundColor: "#C65D3A", color: "#FFF8F2", padding: 12 }}
+          style={{ backgroundColor: "#2563EB", color: "#F8FAFF", padding: 12 }}
           aria-label="Наверх"
         >
           <ArrowUp size={20} />
         </button>
       )}
     </div>
+  );
+}
+
+/* ===== Локальные иконки для статуса ===== */
+function StarIcon(props){
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <polygon points="12 2 15 8.5 22 9 17 13.5 18.5 20 12 16.8 5.5 20 7 13.5 2 9 9 8.5 12 2"/>
+    </svg>
+  );
+}
+function CalendarIcon(props){
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+      <line x1="16" y1="2" x2="16" y2="6"/>
+      <line x1="8" y1="2" x2="8" y2="6"/>
+      <line x1="3" y1="10" x2="21" y2="10"/>
+    </svg>
   );
 }
